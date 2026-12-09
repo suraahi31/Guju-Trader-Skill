@@ -80,7 +80,7 @@ against its source on 2026-10-20 (version 2.4.0).
         "ALPACA_API_KEY": "paste your paper key here, in this file only",
         "ALPACA_SECRET_KEY": "paste your paper secret here, in this file only",
         "ALPACA_PAPER_TRADE": "true",
-        "ALPACA_TOOLSETS": "account,trading,stock-data"
+        "ALPACA_TOOLSETS": "account,trading,stock-data,options-data"
       }
     }
   }
@@ -106,10 +106,21 @@ against its source on 2026-10-20 (version 2.4.0).
      `do_not_exercise_options_position`: **Blocked** unless the user has a
      reason and says so.
    - read-only tools (`get_account_info`, `get_all_positions`, `get_open_position`,
-     `get_orders`, `get_clock`, `get_stock_snapshot`, `get_stock_latest_quote`):
+     `get_orders`, `get_clock`, `get_stock_snapshot`, `get_stock_latest_quote`,
+     `get_option_chain`):
      Always allow is fine.
 6. Check it: ask Claude for the Alpaca account info (read only) and confirm
    in the Alpaca dashboard that it is the paper account.
+
+**Read an options chain.** With `options-data` enabled, use Alpaca's
+read-only `get_option_chain` tool to retrieve a chain for an underlying, for
+example TSLA. Include both calls and puts. The full chain can be large, so
+use its `type`, `expiration_date`, `strike_price_gte`, `strike_price_lte`,
+and `limit` filters when a narrower view is appropriate. Show each contract's
+expiration, strike, call/put type, bid, ask, and quote timestamp when
+available. State the timestamp and calculate how old the quote is; flag
+missing timestamps or quotes that are not current rather than describing them
+as live. This is market data, not a trade recommendation.
 
 In Claude Code instead of Claude Desktop, keep the order tool on ask in
 `.claude/settings.json`: `"permissions": {"ask": ["mcp__alpaca__place_stock_order"]}`,
